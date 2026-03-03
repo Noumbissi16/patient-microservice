@@ -2,10 +2,20 @@ server:
     port: 4004
 
 spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:redis-microserv}
+      port: ${REDIS_PORT:6379}
   cloud:
     gateway:
       server:
         webflux:
+          default-filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.burstCapacity: 5
+                redis-rate-limiter.replenishRate: 5
+                key-resolver: "#{@ipKeyResolver}"
           routes:
             - id: patient-service-route
               uri: http://patient-service:4000
