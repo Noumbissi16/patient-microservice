@@ -1,6 +1,7 @@
 package com.microserv.pm.patientservice.kafka;
 
 
+import billing.events.BillingAccountEvent;
 import com.microserv.pm.patientservice.model.Patient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -27,8 +28,22 @@ public class KafkaProducer {
         try {
             kafkaTemplate.send("patient", event.toByteArray());
         } catch (Exception e) {
-            log.error("Error sending PatientCreated event: {}", event);
+            log.error("Error sending PatientCreated event: {}", e.getMessage());
         }
     }
 
+    public void sendBillingAccountFailedEvent(String patientId, String name, String email) {
+
+        BillingAccountEvent billingAccountEvent = BillingAccountEvent.newBuilder()
+                .setPatientId(patientId)
+                .setName(name)
+                .setEmail(email)
+                .setEventType("BILLING_ACCOUNT_CREATE_REQUESTED")
+                .build();
+        try {
+            kafkaTemplate.send("billing-account", billingAccountEvent.toByteArray());
+        } catch (Exception e) {
+            log.error("Error sending BillingAccountCreateRequested event: {}", e.getMessage());
+        }
+    }
 }
