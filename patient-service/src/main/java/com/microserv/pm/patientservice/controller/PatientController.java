@@ -1,6 +1,7 @@
 package com.microserv.pm.patientservice.controller;
 
 
+import com.microserv.pm.patientservice.dto.PagedPatientResponseDTO;
 import com.microserv.pm.patientservice.dto.PatientRequestDTO;
 import com.microserv.pm.patientservice.dto.PatientResponseDTO;
 import com.microserv.pm.patientservice.dto.validators.CreatePatientValidationGroup;
@@ -28,8 +29,14 @@ public class PatientController {
 
   @GetMapping
   @Operation(summary = "Get Patients")
-  public ResponseEntity<List<PatientResponseDTO>> getPatients() {
-    List<PatientResponseDTO> patients = patientService.getPatients();
+  public ResponseEntity<PagedPatientResponseDTO> getPatients(
+          @RequestParam(defaultValue = "1") int page,
+          @RequestParam(defaultValue = "10") int size,
+          @RequestParam(defaultValue = "asc") String sort,
+          @RequestParam(defaultValue = "name") String sortField,
+          @RequestParam(defaultValue = "") String searchValue
+  ) {
+    PagedPatientResponseDTO patients = patientService.getPatients(page, size, sort, sortField, searchValue);
     return ResponseEntity.ok().body(patients);
   }
 

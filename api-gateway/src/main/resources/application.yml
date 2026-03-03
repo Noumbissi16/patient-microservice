@@ -13,6 +13,7 @@ spring:
                 - Path=/api/patients/**
               filters:
                 - StripPrefix=1
+                - JWTValidation
 #  REST CLIENT visits http://localhost:4000/api/patients and API GATEWAY redirects -> http://patient-service:4000/patients
 
             - id: api-docs-patient-service
